@@ -295,7 +295,7 @@
   $('#numpad').innerHTML = [7, 8, 9, 4, 5, 6, 1, 2, 3].map(v => button(v, `data-digit="${v}"`)).join('')
     + button('⌫', 'data-back aria-label="Löschen"', 'yellow') + button(0, 'data-digit="0"') + button('OK', 'data-ok', 'blue');
   $('#numbers').innerHTML = Array.from({ length: 20 }, (_, i) => button(i + 1, `data-number="${i + 1}"`)).join('')
-    + button('25', 'data-number="25"', 'red') + button('50', 'data-bull', 'blue') + button('Daneben', 'data-number="0"', 'miss');
+    + button('<span class="ring">25</span>', 'data-number="25"', 'red bull') + button('<span class="ring double">50</span>', 'data-bull', 'blue bull') + button('Daneben', 'data-number="0"', 'miss');
 
   /* ---------- Bedienung ---------- */
 

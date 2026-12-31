@@ -129,6 +129,10 @@ h2 { font-size: clamp(13px, 2.6vmin, 24px); }
 #numbers { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: var(--line); min-height: 0; }
 #numbers button { font-size: clamp(18px, 4.5vmin, 46px); }
 #numbers .miss { grid-column: span 3; }
+/* Bull-Tasten: ein Ring für 25, zwei Ringe für 50 */
+#numbers .bull { container-type: size; display: grid; place-items: center; }
+.ring { display: grid; place-items: center; width: 82cqmin; aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; font-size: 40cqmin; line-height: 1; }
+.ring.double { width: 66cqmin; outline: 3px solid #fff; outline-offset: 5cqmin; font-size: 34cqmin; }
 #status { background: var(--white); padding: .3em .7em; }
 #message { min-height: 1.4em; font-weight: 700; font-size: clamp(13px, 2.4vmin, 22px); }
 
