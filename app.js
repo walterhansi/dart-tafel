@@ -50,6 +50,30 @@
     if (screen === 'setup') renderSetup(); else render();
   }
 
+  /* ---------- Selbst-Aktualisierung ---------- */
+
+  // Vergleicht den Inhalt der Dateien mit dem beim Start. Keine Versionsnummer nötig.
+  const FILES = ['index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest'];
+  let loaded = null;
+  let outdated = false;
+
+  async function checkUpdate() {
+    try {
+      const texts = await Promise.all(FILES.map(async f => {
+        const res = await fetch(f, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(f);
+        return res.text();
+      }));
+      const now = texts.join('\u0000');
+      if (loaded === null) loaded = now;
+      else if (now !== loaded) outdated = true;
+    } catch (e) { return; }   // ohne Internet bleibt alles, wie es ist
+    if (!outdated) return;
+    // Im Menü sofort neu laden, im Spiel erst beim nächsten Spiel
+    if (!$('#setup').hidden && !$('#dialog').open && document.activeElement.tagName !== 'INPUT') location.reload();
+    else if (!$('#game').hidden) message('Neue Version da – sie kommt beim nächsten Spiel.');
+  }
+
   function startGame() {
     const names = store.names.map((n, i) => n.trim() || `Spieler ${i + 1}`);
     store.names = names;
@@ -60,6 +84,12 @@
     store.state = Dart.newGame(store.config, names, store.starter);
     store.history = [];
     typed = ''; mult = 1;
+    if (outdated) {
+      store.reopen = true;   // nach dem Neuladen direkt ins neue Spiel
+      save();
+      location.reload();
+      return;
+    }
     save();
     show('game');
     message(`${store.state.players[store.state.cur].name} beginnt.`);
@@ -278,7 +308,7 @@
     else if (b.id === 'removePlayer') { store.names.pop(); save(); renderSetup(); }
     else if (b.id === 'start') startGame();
     else if (b.id === 'resume') show('game');
-    else if (b.id === 'quit') show('setup');
+    else if (b.id === 'quit') { show('setup'); checkUpdate(); }
     else if (b.id === 'undo') undo();
     else if (d.action === 'winners') showWinners();
     else if (d.action === 'fullscreen') fullscreen();
@@ -323,7 +353,18 @@
   // Damit Enter nach einem Klick nicht die zuletzt gedrückte Taste wiederholt
   $('#game').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
 
-  show('setup');
+  if (store.reopen && store.state) {
+    delete store.reopen;
+    save();
+    show('game');
+    message(`${store.state.players[store.state.cur].name} beginnt.`);
+  } else show('setup');
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  // Beim Start, beim Zurückkehren zur App, bei neuer Verbindung und alle 15 Minuten
+  checkUpdate();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+  window.addEventListener('online', checkUpdate);
+  setInterval(checkUpdate, 15 * 60 * 1000);
 })();
