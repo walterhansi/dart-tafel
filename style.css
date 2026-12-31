@@ -131,6 +131,8 @@ h2 { font-size: clamp(13px, 2.6vmin, 24px); }
 #numbers .miss { grid-column: span 4; }
 #message { background: var(--white); min-height: 2em; padding: .35em .7em; font-weight: 700; font-size: clamp(13px, 2.4vmin, 22px); }
 
+#legend { color: #8a8a8a; text-align: center; font-size: 11px; line-height: 1.2; margin-block: calc(var(--line) * -.5); }
+
 /* ---------- Dialoge ---------- */
 dialog {
   margin: auto;

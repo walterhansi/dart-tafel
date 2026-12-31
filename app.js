@@ -137,6 +137,9 @@
     $$('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === store.mode));
     $('#sumPad').hidden = store.mode !== 'sum';
     $('#dartPad').hidden = store.mode !== 'darts';
+    $('#legend').textContent = store.mode === 'darts'
+      ? 'Zahl + Enter · D Double · T Triple · S Single · B Bull · 0 + Enter daneben · M Summe · U zurück'
+      : 'Zahl + Enter · Esc löschen · M Einzeldarts · U zurück';
     renderInput();
   }
 
