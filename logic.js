@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
 
-  const label = (n, m) => n === 0 ? '0' : (m === 2 ? 'D' : m === 3 ? 'T' : '') + n;
+  const label = (n, m) => n === 0 ? '0' : n === 25 && m === 2 ? '50' : (m === 2 ? 'D' : m === 3 ? 'T' : '') + n;
   const DARTS = [];
   for (let n = 1; n <= 20; n++) for (let m = 1; m <= 3; m++) DARTS.push({ n, m, v: n * m });
   DARTS.push({ n: 25, m: 1, v: 25 }, { n: 25, m: 2, v: 50 });

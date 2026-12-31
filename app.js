@@ -231,6 +231,7 @@
 
   function enter() {
     if (store.mode === 'sum') submitSum();
+    else if (typed === '50') dart(25, 2);
     else if (typed !== '') dart(Number(typed), mult);
   }
 
@@ -294,7 +295,7 @@
   $('#numpad').innerHTML = [7, 8, 9, 4, 5, 6, 1, 2, 3].map(v => button(v, `data-digit="${v}"`)).join('')
     + button('⌫', 'data-back aria-label="Löschen"', 'yellow') + button(0, 'data-digit="0"') + button('OK', 'data-ok', 'blue');
   $('#numbers').innerHTML = Array.from({ length: 20 }, (_, i) => button(i + 1, `data-number="${i + 1}"`)).join('')
-    + button('25', 'data-number="25"', 'red') + button('Daneben', 'data-number="0"', 'miss');
+    + button('25', 'data-number="25"', 'red') + button('50', 'data-bull', 'blue') + button('Daneben', 'data-number="0"', 'miss');
 
   /* ---------- Bedienung ---------- */
 
@@ -322,6 +323,7 @@
     else if ('ok' in d) submitSum();
     else if (d.mult) setMult(Number(d.mult));
     else if (d.number) dart(Number(d.number), mult);
+    else if ('bull' in d) dart(25, 2);
   });
 
   $('#names').addEventListener('input', e => {

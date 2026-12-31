@@ -62,10 +62,10 @@ for (let n = 2; n <= 170; n++) {
   const way = D.checkout(n, 3, true);
   if (!way) { impossible.push(n); continue; }
   assert.strictEqual(way.reduce((a, l) => a + value(l), 0), n);
-  assert.strictEqual(way[way.length - 1][0], 'D');
+  assert.ok(way[way.length - 1][0] === 'D' || way[way.length - 1] === '50');
 }
 assert.deepStrictEqual(impossible, [159, 162, 163, 165, 166, 168, 169]);
-assert.deepStrictEqual(D.checkout(170, 3, true), ['T20', 'T20', 'D25']);
+assert.deepStrictEqual(D.checkout(170, 3, true), ['T20', 'T20', '50']);
 assert.deepStrictEqual(D.checkout(60, 3, false), ['20', '20', '20']);
 assert.deepStrictEqual(D.checkout(40, 3, false), ['20', '20']);
 assert.deepStrictEqual(D.setup(45, true), { hit: '13', left: 32 });

@@ -128,10 +128,11 @@ h2 { font-size: clamp(13px, 2.6vmin, 24px); }
 .slot.total { background: var(--yellow); }
 #numbers { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: var(--line); min-height: 0; }
 #numbers button { font-size: clamp(18px, 4.5vmin, 46px); }
-#numbers .miss { grid-column: span 4; }
-#message { background: var(--white); min-height: 2em; padding: .35em .7em; font-weight: 700; font-size: clamp(13px, 2.4vmin, 22px); }
+#numbers .miss { grid-column: span 3; }
+#status { background: var(--white); padding: .3em .7em; }
+#message { min-height: 1.4em; font-weight: 700; font-size: clamp(13px, 2.4vmin, 22px); }
 
-#legend { color: #8a8a8a; text-align: center; font-size: 11px; line-height: 1.2; margin-block: calc(var(--line) * -.5); }
+#legend { color: #8c8880; font-size: 11px; line-height: 1.25; }
 
 /* ---------- Dialoge ---------- */
 dialog {
@@ -179,7 +180,7 @@ dialog p { margin-bottom: 1em; }
   .modes button, #mults button { min-height: 32px; padding: .6vmin; }
   #sumOut { font-size: 30px; }
   .slot { font-size: 26px; }
-  #message { min-height: 1.6em; padding-block: .15em; }
+  #status { padding-block: .15em; }
 }
 
 /* ---------- Querformat (Chromebook): große Punktestände, breite Tasten ---------- */
