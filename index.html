@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Dart-Tafel</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="setup">
+  <section class="title red"><h1>Dart<br>Tafel</h1></section>
+
+  <section class="cell players-setup">
+    <h2>Wer spielt?</h2>
+    <div id="names"></div>
+    <div class="row">
+      <button type="button" id="addPlayer">+ Spieler</button>
+      <button type="button" id="removePlayer">− Spieler</button>
+    </div>
+  </section>
+
+  <section class="cell s-game">
+    <h2>Spiel</h2>
+    <div class="choice" data-key="game">
+      <button type="button" data-value="301">301</button>
+      <button type="button" data-value="501">501</button>
+      <button type="button" data-value="free">Frei zählen</button>
+    </div>
+  </section>
+
+  <section class="cell s-in x01">
+    <h2>Beginn</h2>
+    <div class="choice" data-key="doubleIn">
+      <button type="button" data-value="false">ohne Doppel</button>
+      <button type="button" data-value="true">mit Doppel</button>
+    </div>
+  </section>
+
+  <section class="cell s-out x01">
+    <h2>Ende</h2>
+    <div class="choice" data-key="doubleOut">
+      <button type="button" data-value="false">Single Out</button>
+      <button type="button" data-value="true">Double Out</button>
+    </div>
+  </section>
+
+  <section class="cell s-rounds free">
+    <h2>Runden</h2>
+    <div class="choice" data-key="rounds">
+      <button type="button" data-value="5">5</button>
+      <button type="button" data-value="10">10</button>
+      <button type="button" data-value="15">15</button>
+      <button type="button" data-value="20">20</button>
+    </div>
+  </section>
+
+  <button type="button" class="start blue" id="start">Los geht’s ▶</button>
+  <button type="button" class="yellow winners-btn" data-action="winners">Sieger&shy;liste</button>
+  <button type="button" class="cell resume" id="resume" hidden>Laufendes Spiel fortsetzen</button>
+</main>
+
+<main id="game" hidden>
+  <header>
+    <div class="info red" id="info"></div>
+    <div class="last" id="last" aria-live="polite"></div>
+    <button type="button" id="undo" class="yellow">↶ Zurück</button>
+    <button type="button" data-action="winners">Sieger</button>
+    <button type="button" data-action="fullscreen">Vollbild</button>
+    <button type="button" id="quit" class="blue">Menü</button>
+  </header>
+
+  <div id="board"></div>
+
+  <div id="pad">
+    <div class="modes">
+      <button type="button" data-mode="sum">Summe</button>
+      <button type="button" data-mode="darts">Einzeldarts</button>
+    </div>
+
+    <div id="sumPad" class="input">
+      <output id="sumOut"></output>
+      <div id="quick"></div>
+      <div id="numpad"></div>
+    </div>
+
+    <div id="dartPad" class="input">
+      <div id="slots"></div>
+      <div id="mults">
+        <button type="button" data-mult="1">Single</button>
+        <button type="button" data-mult="2">Double</button>
+        <button type="button" data-mult="3">Triple</button>
+      </div>
+      <div id="numbers"></div>
+    </div>
+
+    <p id="message" role="alert"></p>
+  </div>
+</main>
+
+<dialog id="dialog">
+  <h2 id="dlgTitle"></h2>
+  <div id="dlgBody"></div>
+  <div id="dlgButtons" class="row"></div>
+</dialog>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
